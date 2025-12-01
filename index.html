@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Trang bán trái cây tươi - nhập giá theo kg và tính tiền nhanh chóng." />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#ff6a24" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Trang Bán Trái Cây</h1>
+    <p class="tagline">Tươi ngon mỗi ngày - Giá tốt từng cân</p>
+  </header>
+  <main class="container">
+    <section class="add-fruit card">
+      <h2>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        Thêm trái cây
+      </h2>
+      <form id="fruitForm" autocomplete="off">
+        <fieldset>
+          <legend class="visually-hidden">Thêm hoặc cập nhật trái cây</legend>
+          <label for="fruitName">Tên trái cây:
+            <input type="text" id="fruitName" required maxlength="50" autocapitalize="words" placeholder="Ví dụ: Ổi" />
+          </label>
+          <label for="fruitPrice">Giá / 1 kg (VND):
+            <input type="number" id="fruitPrice" required min="1" step="1" placeholder="Ví dụ: 12000" />
+          </label>
+          <button type="submit">Thêm / Cập nhật</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="list-fruit card">
+      <h2>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        Danh sách trái cây
+      </h2>
+      <div class="table-wrapper">
+        <table aria-label="Danh sách trái cây hiện có">
+          <caption style="position:absolute;left:-9999px;">Danh sách trái cây và giá theo kilogram</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tên</th>
+              <th scope="col">Giá/kg (VND)</th>
+              <th scope="col">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="fruitTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="calc card">
+      <h2>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line><line x1="8" y1="18" x2="8.01" y2="18"></line><line x1="16" y1="18" x2="16.01" y2="18"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="12" y1="10" x2="12.01" y2="10"></line><line x1="8" y1="10" x2="8.01" y2="10"></line><line x1="16" y1="10" x2="16.01" y2="10"></line></svg>
+        Tính tiền
+      </h2>
+      <label for="fruitSelect">Chọn trái cây:
+        <select id="fruitSelect">
+          <option value="">-- Chọn --</option>
+        </select>
+      </label>
+      <label for="weightInput">Nhập số kg:
+        <input type="number" id="weightInput" min="0.01" step="0.01" required placeholder="Ví dụ: 0.5" />
+      </label>
+      <button id="calcBtn" type="button">Tính tiền</button>
+      <div id="result" aria-live="polite" aria-atomic="true"></div>
+    </section>
+
+    <section class="invoice card" id="invoiceSection" hidden>
+      <div class="invoice-header">
+        <h2>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          Hóa đơn
+        </h2>
+        <button id="printInvoiceBtn" class="btn-secondary" type="button">In hóa đơn</button>
+      </div>
+      <div class="table-wrapper">
+        <table aria-label="Chi tiết hóa đơn">
+          <thead>
+            <tr>
+              <th>Tên</th>
+              <th>Kg</th>
+              <th>Thành tiền</th>
+              <th>Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="invoiceBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" style="text-align: right; font-weight: bold;">Tổng cộng:</td>
+              <td id="invoiceTotal" style="font-weight: bold; color: #d32f2f;">0</td>
+              <td><button id="clearInvoiceBtn" style="background-color: #d32f2f;">Xóa hết</button></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="payment-calc">
+        <div class="payment-row">
+          <label for="customerPay">Tiền khách đưa:</label>
+          <input type="number" id="customerPay" placeholder="Nhập số tiền..." min="0" step="1000" />
+        </div>
+        <div class="payment-row result-row">
+          <span>Tiền thừa trả khách:</span>
+          <span id="changeAmount">0 VND</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <noscript>Trình duyệt của bạn không hỗ trợ JavaScript. Vui lòng bật JavaScript để sử dụng chức năng tính tiền.</noscript>
+  <div id="toast"></div>
+  <footer class="footer">
+    <small>&copy; 2025 Trái Cây Tươi</small>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
